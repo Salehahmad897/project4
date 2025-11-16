@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE Jewelry</title>
+    <style>
+        /* CSS Styles - Updated for index (home) page */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: rgb(207, 202, 202);
+            padding: 10px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-wrapper {
+            position: relative;
+        }
+        .cart-icon {
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+            background: none;
+            border: none;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .greeting {
+            color: #007bff;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .login-btn, .register-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            color: white;
+        }
+        .login-btn {
+            background-color: #007bff;
+        }
+        .register-btn {
+            background-color: #28a745;
+        }
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .search-section {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .search-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #searchType {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .search-bar {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 200px;
+        }
+        .search-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .heart-icon {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #0c0c0c;
+            margin: 5px;
+        }
+        .heart-icon.active {
+            color: #dc3545;
+        }
+        .add-to-cart-btn, .remove-from-cart-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 1;
+            margin-left: 10px;
+        }
+        .remove-from-cart-btn {
+            background-color: #dc3545;
+        }
+        .buttons-row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        /* Cart Dropdown Styles */
+        .cart-dropdown {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 380px;
+            background: white;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            padding: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 8px;
+            display: none;
+        }
+        .cart-dropdown-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+        }
+        .cart-dropdown-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .cart-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .cart-dropdown-name {
+            font-weight: 500;
+        }
+        .cart-dropdown-subtotal {
+            font-size: 14px;
+            color: #666;
+        }
+        .cart-dropdown-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-dropdown-quantity {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .cart-dropdown-total {
+            text-align: right;
+            font-size: 18px;
+            color: #e67e22;
+        }
+        .cart-dropdown-btn {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        .cart-dropdown-remove {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-bar {
+                width: 150px;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .search-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .cart-dropdown {
+                right: auto;
+                left: 0;
+                width: 95%;
+            }
+            .buttons-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="user-section" id="userSection">
+            <div class="auth-buttons">
+                <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                <button class="register-btn" onclick="window.location.href='register.html'">Register</button>
+            </div>
+        </div>
+        <div class="logo-section">
+            <div class="logo">ECLIPSE</div>
+            <div class="subtitle">Jewelry</div>
+        </div>
+    </header>
+    <!-- Cart Dropdown -->
+    <div id="cartDropdown" class="cart-dropdown">
+        <div id="cartDropdownContent"></div>
+    </div>
+    <section id="searchSection" class="search-section">
+        <div class="search-container">
+            <select id="searchType">
+                <option value="name">Search by Product Name</option>
+                <option value="category">Search by Category</option>
+            </select>
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search...">
+            <button class="search-btn" onclick="searchProducts()">Search</button>
+        </div>
+    </section>
+    <div class="main-content" id="mainContent">
+        <!-- Content will be generated by JS -->
+    </div>
+    <script>
+        // User session and data
+        let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        let userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let currentPage = 'home';
+        // Products
+        const products = [
+            { name: "Golden Watch", price: 400, category: "Watches", image: "images/1.jpg" },
+            { name: "Silver necklace", price: 150, category: "Necklace", image: "images/2.jpg" },
+            { name: "Golden Earrings", price: 200, category: "Earrings", image: "images/3.jpg" },
+            { name: "Black Watch", price: 350, category: "Watches", image: "images/4.jpg" },
+            { name: "Silver Set Rings", price: 80, category: "Rings", image: "images/5.jpg" },
+            { name: "Golden set bracelet", price: 300, category: "Bracelet", image: "images/6.jpg" },
+            { name: "Black Bracelet", price: 100, category: "Bracelet", image: "images/7.jpg" },
+            { name: "Set Necklace", price: 500, category: "Necklace", image: "images/8.jpg" },
+            { name: "Diamond Ring", price: 250, category: "Rings", image: "images/9.jpg" }
+        ];
+        // Initialize cart
+        if (cart.length === 0 || typeof cart[0] !== 'object') {
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        function updateHeader() {
+            const userSection = document.getElementById('userSection');
+            if (isLoggedIn && userData.firstName) {
+                const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+                userSection.innerHTML = `
+                    <span class="greeting">Hello, ${userData.firstName}</span>
+                    <div class="cart-wrapper">
+                        <button class="cart-icon" onclick="toggleCartDropdown()">
+                            🛒
+                            <span class="cart-count">${cartCount}</span>
+                        </button>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                `;
+            } else {
+                userSection.innerHTML = `
+                    <div class="auth-buttons">
+                        <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                        <button class="register-btn" onclick="window.location.href='register.html'">Register</button>
+                    </div>
+                `;
+            }
+        }
+        function toggleCartDropdown() {
+            const dropdown = document.getElementById('cartDropdown');
+            if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+                renderCartDropdown();
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        }
+        function renderCartDropdown() {
+            const content = document.getElementById('cartDropdownContent');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            if (cart.length === 0) {
+                content.innerHTML = '<div class="cart-empty">Shopping Cart is empty</div>';
+            } else {
+                content.innerHTML = `
+                    ${cart.map(item => `
+                        <div class="cart-dropdown-item">
+                            <div class="cart-dropdown-header">
+                                <div class="cart-dropdown-name">${item.name}</div>
+                                <div>$${ (item.price * item.quantity).toFixed(2) }</div>
+                            </div>
+                            <div class="cart-dropdown-subtotal">Price: $${item.price} × ${item.quantity}</div>
+                            <div class="cart-dropdown-controls">
+                                <button class="cart-dropdown-remove" onclick="removeFromCart('${item.name}'); event.stopPropagation();">Remove</button>
+                                <div class="cart-dropdown-quantity">
+                                    <button class="quantity-btn" onclick="updateQuantity('${item.name}', -1); event.stopPropagation();">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity('${item.name}', 1); event.stopPropagation();">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div class="cart-dropdown-item">
+                        <span class="cart-dropdown-total">Total: $${total.toFixed(2)}</span>
+                    </div>
+                    <button class="cart-dropdown-btn" onclick="window.location.href='cart.html'; toggleCartDropdown();">View Full Cart</button>
+                `;
+            }
+        }
+        function showPage(page) {
+            currentPage = page;
+            if (page === 'cart') {
+                window.location.href = 'cart.html';
+            } else if (page === 'login') {
+                window.location.href = 'login.html';
+            } else if (page === 'register') {
+                window.location.href = 'register.html';
+            }
+        }
+        function renderProducts(productsToShow) {
+            const mainContent = document.getElementById('mainContent');
+            mainContent.innerHTML = '<div class="products-grid" id="productsGrid"></div>';
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            productsToShow.forEach(product => {
+                const isInCart = cart.find(item => item.name === product.name);
+                const isInFavorites = favorites.includes(product.name);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">$${product.price}</div>
+                        <div class="product-category">Category: ${product.category}</div>
+                        <div class="buttons-row">
+                            <button class="heart-icon ${isInFavorites ? 'active' : ''}" onclick="toggleFavorite('${product.name}')">♥</button>
+                            ${isInCart ?
+                                `<button class="remove-from-cart-btn" onclick="removeFromCart('${product.name}')">Remove from Cart</button>` :
+                                `<button class="add-to-cart-btn" onclick="addToCart('${product.name}')">Add to Cart</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        function addToCart(productName) {
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const product = products.find(p => p.name === productName);
+            const existing = cart.find(item => item.name === productName);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderProducts(products);
+            updateHeader();
+            // Re-render dropdown if open
+            if (document.getElementById('cartDropdown').style.display === 'block') {
+                renderCartDropdown();
+            }
+        }
+        function updateQuantity(productName, change) {
+            const item = cart.find(item => item.name === productName);
+            if (item) {
+                const newQuantity = Math.max(1, item.quantity + (typeof change === 'number' ? change : 0));
+                item.quantity = newQuantity;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderProducts(products);
+                updateHeader();
+                // Re-render dropdown if open
+                if (document.getElementById('cartDropdown').style.display === 'block') {
+                    renderCartDropdown();
+                }
+            }
+        }
+        function removeFromCart(productName) {
+            cart = cart.filter(item => item.name !== productName);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderProducts(products);
+            updateHeader();
+            // Re-render dropdown if open
+            if (document.getElementById('cartDropdown').style.display === 'block') {
+                renderCartDropdown();
+            }
+        }
+        function toggleFavorite(productName) {
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const index = favorites.indexOf(productName);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(productName);
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            renderProducts(products);
+        }
+        function logout() {
+            isLoggedIn = false;
+            localStorage.setItem('isLoggedIn', 'false');
+            updateHeader();
+        }
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const searchType = document.getElementById('searchType').value;
+            let filtered = products;
+            if (query) {
+                filtered = products.filter(p =>
+                    searchType === 'name' ? p.name.toLowerCase().includes(query) : p.category.toLowerCase().includes(query)
+                );
+            }
+            renderProducts(filtered);
+        }
+        // Close dropdown on outside click
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('cartDropdown');
+            const cartIcon = event.target.closest('.cart-icon');
+            if (dropdown.style.display === 'block' && !dropdown.contains(event.target) && !cartIcon) {
+                dropdown.style.display = 'none';
+            }
+        });
+        // Init
+        window.onload = () => {
+            updateHeader();
+            if (!isLoggedIn) {
+                // User not logged in, but can view home
+            } else {
+                // Already logged in, proceed
+            }
+            renderProducts(products);
+            // Live search
+            document.getElementById('searchInput').addEventListener('input', searchProducts);
+            document.getElementById('searchInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') searchProducts();
+            });
+        };
+    </script>
+</body>
+</html>

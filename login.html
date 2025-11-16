@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ECLIPSE Jewelry</title>
+    <style>
+        /* CSS Styles - Extracted for login page */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: rgb(207, 202, 202);
+            background-color: ;
+            padding: 10px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .greeting {
+            color: #007bff;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .login-btn, .register-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            color: white;
+        }
+        .login-btn {
+            background-color: #007bff;
+        }
+        .register-btn {
+            background-color: #28a745;
+        }
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Auth Pages Styles */
+        .auth-form-container {
+            max-width: 320px;
+            margin: 80px auto 0;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid #e9e9e9;
+        }
+        .auth-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-align: right;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: right;
+            direction: rtl;
+            background-color: #fafafa;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+            text-align: right;
+            font-size: 14px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            margin-left: 0;
+            accent-color: #007bff;
+        }
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .link {
+            color: #007bff;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        .auth-link {
+            margin-top: 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .auth-link p {
+            margin: 0;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-form-container {
+                margin: 50px auto 0;
+                padding: 30px 20px;
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="user-section" id="userSection">
+            <div class="auth-buttons">
+                <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                <button class="register-btn" onclick="window.location.href='register.html'">Register</button>
+            </div>
+        </div>
+        <div class="logo-section">
+            <div class="logo">ECLIPSE</div>
+            <div class="subtitle">Jewelry</div>
+        </div>
+    </header>
+    <div class="main-content">
+        <div class="auth-form-container">
+            <h2 class="auth-title">Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember Me</label>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="auth-link">Don't have an account? <a class="link" onclick="window.location.href='register.html'">Register</a></p>
+        </div>
+    </div>
+    <script>
+        // User session and data
+        let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        let userData = JSON.parse(localStorage.getItem('userData') || '{}');
+
+        function updateHeader() {
+            const userSection = document.getElementById('userSection');
+            if (isLoggedIn && userData.firstName) {
+                userSection.innerHTML = `
+                    <span class="greeting">Hello, ${userData.firstName}</span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                `;
+            } else {
+                userSection.innerHTML = `
+                    <div class="auth-buttons">
+                        <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                        <button class="register-btn" onclick="window.location.href='register.html'">Register</button>
+                    </div>
+                `;
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            localStorage.setItem('isLoggedIn', 'false');
+            updateHeader();
+            window.location.href = 'index.html';
+        }
+
+        function attachLoginListener() {
+            const form = document.getElementById('loginForm');
+            if (form) {
+                form.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value;
+                    const password = document.getElementById('loginPassword').value;
+                    if (userData.email === email && userData.password === password) {
+                        isLoggedIn = true;
+                        localStorage.setItem('isLoggedIn', 'true');
+                        if (document.getElementById('rememberMe').checked) {
+                            localStorage.setItem('rememberedEmail', email);
+                        }
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('Invalid credentials!');
+                    }
+                });
+            }
+        }
+
+        // Init
+        window.onload = () => {
+            updateHeader();
+            attachLoginListener();
+            const rememberedEmail = localStorage.getItem('rememberedEmail');
+            if (rememberedEmail) {
+                document.getElementById('loginEmail').value = rememberedEmail;
+            }
+            if (isLoggedIn) {
+                window.location.href = 'index.html';
+            }
+        };
+    </script>
+</body>
+</html>
